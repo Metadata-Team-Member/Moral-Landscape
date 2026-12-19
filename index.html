@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Moral Landscape — A 3D Topographic Explainer</title>
+<meta name="description" content="A calm, interactive 3D explainer of the moral landscape metaphor: peaks of well-being, valleys of suffering, and why many valid ways to flourish can sit side by side.">
+<meta name="robots" content="noai, noimageai">
+<link rel="canonical" href="https://landscape.proteastar.com/">
+<meta name="theme-color" content="#0C1222">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="The Moral Landscape — A 3D Topographic Explainer">
+<meta property="og:description" content="Explore well-being as a 3D terrain of peaks and valleys — where many valid ways to flourish can exist without pretending all outcomes are equal.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://landscape.proteastar.com/">
+<meta property="og:image" content="https://landscape.proteastar.com/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 3D topographic terrain showing three glowing high peaks of well-being, a smaller foothill, and a deep valley with contour rings.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./css/styles.css?v=1">
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the 3D explainer</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="kicker">Ideas &amp; Philosophy · 3D Explainer</span>
+      <a class="home-link" href="https://home.proteastar.com/">← All projects</a>
+    </div>
+    <h1>The Moral Landscape</h1>
+    <p class="lead">Imagine well-being as a 3D terrain of real and possible outcomes: <strong>peaks</strong> of human flourishing, <strong>valleys</strong> of avoidable suffering, and many valid paths uphill.</p>
+  </div>
+</header>
+
+<main id="stage" class="wrap">
+  <section class="stage-card" aria-label="Interactive 3D explainer">
+    <div class="stage-wrap">
+      <canvas id="stage-canvas" aria-label="3D topographic terrain showing three comparable peaks of well-being, a local foothill, and a deep valley"></canvas>
+      <div id="stage-loading" class="stage-loading">Loading 3D terrain…</div>
+      <div id="event-badge" class="event-badge" aria-live="polite">Exploring the terrain of well-being</div>
+      <div class="drag-hint">Drag to tilt · Double-click to reset</div>
+    </div>
+
+    <div class="hud-bar" aria-label="Live terrain and elevation indicators">
+      <div class="hud-item">
+        <span class="hud-label">Terrain Feature</span>
+        <span id="hud-region" class="hud-value" data-kind="neutral">○ Full Landscape</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Elevation (−80 to +92)</span>
+        <div class="hud-marker-row">
+          <span id="hud-elevation" class="hud-value">−80 to +92</span>
+          <svg class="mini-gauge" viewBox="0 0 200 16" aria-hidden="true">
+            <line x1="6" y1="2" x2="6" y2="14" stroke="#E88B5A" stroke-width="2.5" stroke-linecap="round"></line>
+            <line x1="194" y1="2" x2="194" y2="14" stroke="#63D2C6" stroke-width="2.5" stroke-linecap="round"></line>
+            <rect class="gauge-track" x="12" y="5" width="176" height="6" rx="3"></rect>
+            <rect id="gauge-fill" class="gauge-fill" x="12" y="5" width="108" height="6" rx="3"></rect>
+            <circle id="gauge-needle" class="gauge-needle" cx="120" cy="8" r="5"></circle>
+          </svg>
+        </div>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Perspective</span>
+        <span id="hud-view" class="hud-value">3 high peaks · 1 foothill · 1 deep valley</span>
+      </div>
+    </div>
+
+    <div class="caption-box">
+      <h2 id="caption-title" class="caption-title">Chapter 1 · The Terrain</h2>
+      <p id="caption-text" class="caption-text">Morality isn’t a flat sheet of arbitrary opinions. Imagine a landscape of real and possible outcomes, where peaks represent heights of well-being and valleys represent suffering.</p>
+    </div>
+
+    <div class="controls" aria-label="Playback and comparison controls">
+      <button id="btn-play" type="button" class="btn btn-primary" aria-pressed="true">Pause</button>
+      <button id="btn-restart" type="button" class="btn">Restart</button>
+      <div class="scrubber-wrap">
+        <label class="skip" for="scrubber">Timeline position</label>
+        <input id="scrubber" type="range" min="0" max="90" step="0.1" value="0">
+        <span id="time-readout" class="time-readout">0:00 / 1:30</span>
+      </div>
+      <div class="mode-group" role="group" aria-label="Compare views">
+        <button id="mode-story" type="button" class="mode-btn" aria-pressed="true">Story</button>
+        <button id="mode-peaks" type="button" class="mode-btn" aria-pressed="false">▲ Multiple Peaks</button>
+        <button id="mode-foothill" type="button" class="mode-btn foothill-btn" aria-pressed="false">◆ Foothill vs Peak</button>
+      </div>
+    </div>
+
+    <div id="chapter-list" class="chapters" aria-label="Jump to chapter"></div>
+  </section>
+
+  <section class="content-section" aria-labelledby="how-metaphor-works">
+    <h2 id="how-metaphor-works">How the Landscape Metaphor Works</h2>
+    <div class="grid-3">
+      <article class="info-card">
+        <span class="tag">▲ Peaks (+88 to +92)</span>
+        <h3>Heights of well-being</h3>
+        <p>Peaks represent states where conscious creatures thrive — health, safety, meaningful connection, curiosity, and peace of mind. Notice there is more than one peak: very different lives and cultures can reach comparable heights.</p>
+      </article>
+      <article class="info-card">
+        <span class="tag warn">▼ Valleys (−80)</span>
+        <h3>Avoidable suffering</h3>
+        <p>Valleys represent needless misery, cruelty, and harm. We don’t need a complete map of perfection to recognise the bottom of a valley — knowing which way leads out gives us a practical, shared starting point.</p>
+      </article>
+      <article class="info-card">
+        <span class="tag amber">◆ Foothills &amp; Paths (+35)</span>
+        <h3>Local hills and trade-offs</h3>
+        <p>Our habits, norms, and institutions trace paths across the terrain. Sometimes a path settles comfortably on a modest foothill (+35) while a higher peak (+88) sits just across a shallow saddle.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="content-section" aria-labelledby="food-health-analogy">
+    <h2 id="food-health-analogy">Why “Many Right Answers” Doesn’t Mean “Anything Goes”</h2>
+    <div class="grid-2">
+      <article class="info-card">
+        <span class="tag">The Food Analogy</span>
+        <h3>No single “one right meal”</h3>
+        <p>In <em>The Moral Landscape</em> (2010), Sam Harris compares morality to nutrition. There is no single “one right food” that everyone must eat, yet there is still a real, objective difference between nourishing food and poison. In the same way, multiple peaks of flourishing can coexist alongside genuine valleys to avoid.</p>
+      </article>
+      <article class="info-card">
+        <span class="tag">The Health Analogy</span>
+        <h3>Real even when the map is unfinished</h3>
+        <p>Medicine didn’t wait for a flawless, final definition of “perfect health” before helping people recover from illness. Our understanding of physical health keeps evolving, and reasonable doctors still debate edge cases — yet nobody concludes that health is merely an arbitrary opinion.</p>
+      </article>
+    </div>
+    <div class="quote-box">
+      <strong>Key takeaway:</strong>
+      <p>Seeing ethics as a landscape replaces rigid “one right way” thinking and “anything goes” relativism with something calmer and more practical: there are many valid peaks to aim for, clear valleys to avoid, and plenty of territory still left to explore.</p>
+    </div>
+  </section>
+
+  <section class="content-section" aria-labelledby="open-questions">
+    <h2 id="open-questions">Open Questions Philosophers Still Explore</h2>
+    <div class="grid-2">
+      <article class="info-card">
+        <span class="tag">Weighing Trade-Offs</span>
+        <h3>When one person’s peak affects another’s</h3>
+        <p>Even when people agree that well-being matters, hard questions remain: how should we balance small gains for many against large costs for a few, or weigh today’s flourishing against the well-being of future generations? Mapping the terrain doesn’t erase those trade-offs — it gives us clearer language to discuss them.</p>
+      </article>
+      <article class="info-card">
+        <span class="tag">Classic Philosophy</span>
+        <h3>David Hume’s “Is” and “Ought”</h3>
+        <p>The 18th-century philosopher David Hume noted that describing how the world <em>is</em> doesn’t automatically tell us what we <em>ought</em> to value without first choosing a starting aim. The landscape metaphor begins with a simple, widely shared premise: that reducing avoidable suffering and supporting well-being is worth caring about.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap site-foot">
+  <span>No tracking, no sign-in, no external scripts.</span>
+  <a href="https://home.proteastar.com/">Back to Proteastar home →</a>
+</footer>
+
+<script src="./js/app.js?v=1" defer></script>
+</body>
+</html>
